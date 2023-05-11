@@ -19,19 +19,24 @@
 - 香橙派
   - 主控节点
     - 作为系统的核心控制中心，负责对传感器节点进行控制和数据采集。
-    - 通过WiFi或NB-IoT(串口控制NB-IoT模块）连接到阿里云IoT平台，实现与云端数据交互，包括数据上传和存储等功能。
-    - 安装homeassistant，添加zha插件
-      - 作为系统的UI界面，为用户提供友好的设备管理和控制功能。
+    - 管理zigbee传感器节点：运行Home Assistant的Docker容器，添加zha插件
       - 通过zha插件，与Zigbee传感器节点进行通信，实现更加智能的控制和管理。
+    - MQTT服务器：
+      - 运行Mosquito的Docker容器，作为MQTT服务器
+      - 在Home Assistant中添加MQTT插件，设置自动化的触发器、条件和动作等信息，将zigbee传感器数据上报到MQTT服务器中的`ha`topic中
+    - 上传云平台：
+      - 协议栈：使用LinkSDK，按照Alink协议与阿里云IoT平台建立连接，实现子设备管理
+      - 通信方式：使用AT模块(NB-IoT)或Socket接口(Wi-Fi或以太网)，适配LinkSDK的底层通信接口
+      - 数据源：订阅MQTT服务器的`ha`topic下的所有消息，通过LinkSDK上传至阿里云平台
   - Zigbee适配器
+    - 使用CC2531 USB Dongle作为zigbee适配器
     - 作为无线网络的中心节点，负责与各个生理传感器节点进行通信，包括脉率、血压、血氧和体温等传感器节点。
-    - 将采集到的生理数据通过Zigbee协议传输到香橙派主控节点。
 - 生理传感器节点
   - 包括脉率、血压、血氧和体温等传感器节点。
   - 通过Zigbee协议与协调器进行无线连接，将采集到的生理数据传输到协调器中。
 
 ## zigbee协调器
-### zigbee设备管理
+### 管理zigbee传感器节点
 ![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/f51fa0cb-9975-4b9a-9b8f-e05753cfb715)
 
 使用香橙派，连接zigbee适配器，通过Docker运行Home Assistant，添加ZHA插件即可连接zigbee传感器节点。  
@@ -41,7 +46,9 @@
 ### 云平台
 默认情况下，可以使用板载的WiFi或以太网，即可连接到阿里云IoT平台。也支持通过串口控制NB-IoT模块连接到阿里云IoT平台。
 
-封装AT模块(NB-IoT)或Socket接口(Wi-Fi或以太网)，使用阿里云平台提供的LinkSDK，与阿里云平台建立连接。
+封装AT模块(NB-IoT)或Socket接口(Wi-Fi或以太网)，使用阿里云平台提供的LinkSDK，与阿里云平台建立连接。使用子设备管理的功能，创建子设备然后上传子设备对应的数据。
+
+在Home Assistant中添加MQTT集成，设置自动化的触发器、条件和动作等信息，实时上报传感器的属性。在LinkSDK的程序中获取系统运行的Mosquito MQTT服务器的`ha`topic下的消息。
 
 ### zigbee传感器
 修改Z-Stack中提供的Home Automation例程，将CC2530核心板作为zigbee传感器节点，并且连接Home Assistant的ZHA插件。  
