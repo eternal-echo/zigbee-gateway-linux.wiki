@@ -53,7 +53,7 @@
 ### zigbee传感器
 修改了Z-Stack中提供的Home Automation例程，将CC2530核心板作为zigbee传感器节点，并且连接Home Assistant的ZHA插件。仓库链接如下：https://github.com/eternal-echo/zigbee-sensor-enddevice。
 
-目前使用一个DH11模块作为温度传感器，编写对应的驱动，通过CC2530将温度上报到zigbee协调器中，然后再Home Assistant中实时显示。  
+目前使用一个DH11模块作为温度传感器，设置zigbee的Device ID、集群、属性等参数，编写DH11的驱动，通过CC2530将温度上报到zigbee协调器中，然后再Home Assistant中实时显示。  
 ![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/be46fc64-cf5c-4817-8d05-8bf3cc9ef97d)
 
 使用Ubiqua抓包，可以看到zigbee传感器周期上报温度属性。
