@@ -1,10 +1,19 @@
-# zigbee-gateway
-![image](https://user-images.githubusercontent.com/78364027/233913849-b1916de4-d800-4a9e-afc7-b1bb51ad7f70.png)
+# zigbee网关
 
-网关：
-- 主控：香橙派（树莓派）
-  - zigbee节点的接入：香橙派上运行[Zigbee2MQTT](https://github.com/Koenkk/zigbee2mqtt)来接收终端节点的传感器数据
-  - 设备管理：安装Home Assistant作为MQTT服务器，参考[官方教程](https://www.zigbee2mqtt.io/guide/usage/integrations/home_assistant.html)添加[hassio-zigbee2mqtt](https://github.com/zigbee2mqtt/hassio-zigbee2mqtt#installation)的集成组件，管理zigbee2mqtt中的设备
-  - 云端：通过linksdk
-- [zigbee适配器](https://www.zigbee2mqtt.io/guide/adapters/)：香橙派通过USB接口连接 [Zigbee USB Dongle](https://www.ti.com/tool/CC2531USB-RD)（CC2531芯片）实现Zigbee无线电通信。zigbee适配器[烧录](https://www.zigbee2mqtt.io/guide/adapters/flashing/flashing_the_cc2531.html)了Z-Stack的[协调器固件](https://github.com/Koenkk/Z-Stack-firmware/tree/master/coordinator/Z-Stack_Home_1.2/bin)
+## 系统架构
 
+多生理监护系统的架构如下：
+
+- 树莓派
+  - 主控节点
+    - 作为系统的核心控制中心，负责对传感器节点进行控制和数据采集。
+    - 通过WiFi或NB-IoT(串口控制NB-IoT模块）连接到阿里云IoT平台，实现与云端数据交互，包括数据上传和存储等功能。
+    - 安装homeassistant，添加zha插件
+      - 作为系统的UI界面，为用户提供友好的设备管理和控制功能。
+      - 通过zha插件，与Zigbee传感器节点进行通信，实现更加智能的控制和管理。
+  - Zigbee适配器
+    - 作为无线网络的中心节点，负责与各个生理传感器节点进行通信，包括脉率、血压、血氧和体温等传感器节点。
+    - 将采集到的生理数据通过Zigbee协议传输到树莓派主控节点。
+- 生理传感器节点
+  - 包括脉率、血压、血氧和体温等传感器节点。
+  - 通过Zigbee协议与协调器进行无线连接，将采集到的生理数据传输到协调器中。
