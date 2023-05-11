@@ -51,7 +51,7 @@
 在Home Assistant中添加MQTT集成，设置自动化的触发器、条件和动作等信息，实时上报传感器的属性。在LinkSDK的程序中获取系统运行的Mosquito MQTT服务器的`ha`topic下的消息。
 
 ### zigbee传感器
-修改Z-Stack中提供的Home Automation例程，将CC2530核心板作为zigbee传感器节点，并且连接Home Assistant的ZHA插件。  
+修改了Z-Stack中提供的Home Automation例程，将CC2530核心板作为zigbee传感器节点，并且连接Home Assistant的ZHA插件。仓库链接如下：https://github.com/eternal-echo/zigbee-sensor-enddevice。
 
 目前使用一个DH11模块作为温度传感器，编写对应的驱动，通过CC2530将温度上报到zigbee协调器中，然后再Home Assistant中实时显示。  
 ![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/be46fc64-cf5c-4817-8d05-8bf3cc9ef97d)
