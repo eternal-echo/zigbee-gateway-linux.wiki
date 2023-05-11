@@ -37,9 +37,19 @@
 使用香橙派，连接zigbee适配器，通过Docker运行Home Assistant，添加ZHA插件即可连接zigbee传感器节点。  
 
 ![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/937b40f8-446a-4cfb-83b6-fe12924a7b0f)
-![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/be46fc64-cf5c-4817-8d05-8bf3cc9ef97d)
 
 ### 云平台
 默认情况下，可以使用板载的WiFi或以太网，即可连接到阿里云IoT平台。也支持通过串口控制NB-IoT模块连接到阿里云IoT平台。
 
 封装AT模块(NB-IoT)或Socket接口(Wi-Fi或以太网)，使用阿里云平台提供的LinkSDK，与阿里云平台建立连接。
+
+### zigbee传感器
+修改Z-Stack中提供的Home Automation例程，将CC2530核心板作为zigbee传感器节点，并且连接Home Assistant的ZHA插件。  
+
+目前使用一个DH11模块作为温度传感器，编写对应的驱动，通过CC2530将温度上报到zigbee协调器中，然后再Home Assistant中实时显示。  
+![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/be46fc64-cf5c-4817-8d05-8bf3cc9ef97d)
+
+使用Ubiqua抓包，可以看到zigbee传感器周期上报温度属性。
+![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/5f5a8e2f-316f-46b8-8e9d-28a232516fd7)
+
+后续添加新的集群，上传脉率、血压和血氧等属性。
