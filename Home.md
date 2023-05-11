@@ -33,7 +33,9 @@
 ## zigbee协调器
 ### zigbee设备管理
 ![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/f51fa0cb-9975-4b9a-9b8f-e05753cfb715)
-使用香橙派，连接zigbee适配器，通过Docker运行Home Assistant，添加ZHA插件即可连接zigbee传感器节点。
+
+使用香橙派，连接zigbee适配器，通过Docker运行Home Assistant，添加ZHA插件即可连接zigbee传感器节点。  
+
 ![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/937b40f8-446a-4cfb-83b6-fe12924a7b0f)
 ![image](https://github.com/eternal-echo/zigbee-gateway-linux/assets/78364027/be46fc64-cf5c-4817-8d05-8bf3cc9ef97d)
 
